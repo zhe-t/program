@@ -14,13 +14,11 @@ use solana_program::{
 
 use crate::state::squad::AllocationType;
 use crate::{
-    state::{proposal::Proposal, squad::Squad, vote::VoteReceipt},
+    state::{proposal::Proposal, vote::VoteReceipt},
     *,
 };
 
-/// Records a member's vote on an open multisig proposal.
-///
-/// The voter must sign and be a member of the squad.
+/// Records a vote on an open multisig proposal.
 pub fn process_cast_multisig_vote(
     accounts: &[AccountInfo],
     program_id: &Pubkey,
@@ -66,10 +64,6 @@ pub fn process_cast_multisig_vote(
 
     // check if this is a multisig
     if squad_account_info.allocation_type != AllocationType::Multisig as u8 {
-        return Err(ProgramError::InvalidArgument);
-    }
-    // check if the voter is a member
-    if !Squad::member_exists(&squad_account_info, initializer.key) {
         return Err(ProgramError::InvalidArgument);
     }
 
