@@ -18,6 +18,9 @@ use crate::{
     *,
 };
 
+/// Records a member's vote on an open multisig proposal.
+///
+/// The voter must sign and be a member of the squad.
 pub fn process_cast_multisig_vote(
     accounts: &[AccountInfo],
     program_id: &Pubkey,
